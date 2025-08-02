@@ -1,0 +1,114 @@
+# i3blocks config file
+#
+# Please see man i3blocks for a complete reference!
+# The man page is also hosted at http://vivien.github.io/i3blocks
+#
+# List of valid properties:
+#
+# align
+# color
+# command
+# full_text
+# instance
+# interval
+# label
+# min_width
+# name
+# separator
+# separator_block_width
+# short_text
+# signal
+# urgent
+
+# Global properties
+#
+# The top properties below are applied to every block, but can be overridden.
+# Each block command defaults to the script name to avoid boilerplate.
+# Change $SCRIPT_DIR to the location of your scripts!
+command=$SCRIPT_DIR/$BLOCK_NAME
+separator_block_width=20
+markup=none
+
+# Volume indicator
+#
+# The first parameter sets the step (and units to display)
+# The second parameter overrides the mixer selection
+# See the script for details.
+
+[volume]
+label=󰕾
+command=$SCRIPT_DIR/volume/volume
+interval=once
+signal=10
+interval=1
+
+#Weather 
+[weather_NOAA]
+#command=$SCRIPT_DIR/weather_NOAA/weather_NOAA
+#LAT=45.52
+#LON=-122.6819
+#interval=600
+
+
+# Backlight indicator
+[backlight]
+command=$SCRIPT_DIR/backlight/backlight
+label=󰞏
+interval=20
+interval=1
+
+
+# Disk usage
+#
+# The directory defaults to $HOME if the instance is not specified.
+# The script may be called with a optional argument to set the alert
+# (defaults to 10 for 10%).
+[disk]
+label=
+command=$SCRIPT_DIR/disk/disk
+interval=30
+
+[wifi]
+command=$SCRIPT_DIR/wifi/wifi
+label=󰤥
+interval=10
+separator=false
+
+# Memory usage
+#
+# The type defaults to "mem" if the instance is not specified.
+[memory]
+label=
+command=$SCRIPT_DIR/memory/memory
+separator=false
+interval=30
+
+
+
+# CPU usage
+[cpu_usage]
+command=$SCRIPT_DIR/cpu_usage/cpu_usage
+interval=1
+label=
+
+# Battery indicator
+[battery]
+command=$SCRIPT_DIR/battery/battery
+interval=1
+
+# Key indicators cap 
+[keyindicator]
+command=$SCRIPT_DIR/keyindicator/keyindicator CAPS
+markup=pango
+interval=once
+signal=11
+
+
+
+# Date Time
+[time]
+command=date '+%a%d/%m %H:%M' 
+label=
+interval=5
+
+
